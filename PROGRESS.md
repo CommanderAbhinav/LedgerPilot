@@ -40,3 +40,9 @@ The host and a fresh interactive login shell report `arm64`. The audit found an 
 - **Shell startup:** `.zprofile` runs for login shells and `.zshrc` runs for interactive shells. The previous `.zshrc` reset `PATH`, so the native paths are appended after that setup.
 - **Java selection:** Maven uses `JAVA_HOME` to select its runtime. The user JDK symlink also makes JDK 21 discoverable by `java_home`.
 - **Docker client and engine:** A working CLI can exist without a running engine. The audit queried both versions through the local socket.
+
+## Phase 1 — Synthetic payment simulator
+
+Added a seeded generator and four standard-library tests. Tested in a Linux workspace with Python 3.12. Seed 42 with 100,000 attempts produced 95,014 matched, 2,571 status mismatches, 1,240 missing settlements and 1,175 amount mismatches. These are generated labels, not model predictions or production metrics.
+
+Next, implement reconciliation using evidence alone. Compare the output with evaluation labels in tests. Use TXN101 and TXN102 to teach evidence-based abstention. The Java service and LLM are still pending.
